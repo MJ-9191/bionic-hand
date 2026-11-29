@@ -5,6 +5,12 @@ This repository hosts the project's documentation website.
 
 🌐 **Live website:** https://mj-9191.github.io/bionic-hand/
 
+## CAD model
+
+SolidWorks 3D assembly of the hand (also shown in the website's gallery):
+
+![SolidWorks 3D assembly model of the Bionic Hand](assets/solidworks-hand-model.jpg)
+
 ## Electronics overview
 
 Based on the project's verified wiring diagram:
@@ -36,12 +42,13 @@ The servo supply shares a common ground with the Arduino Uno; the USB connection
 
 | File | Purpose |
 |------|---------|
-| `index.html` | The complete documentation website — a single self-contained file with all images embedded |
+| `index.html` | The documentation website — a single HTML file with its photos and diagrams embedded |
+| `assets/solidworks-hand-model.jpg` | SolidWorks screenshot of the 3D assembly, shown in the website's gallery |
 | `.nojekyll` | Tells GitHub Pages to serve the site as plain static files |
 
 ## Viewing locally
 
-Open `index.html` in any modern web browser. No build step, server, or internet connection is needed.
+Open `index.html` in any modern web browser, keeping the `assets` folder next to it. No build step, server, or internet connection is needed.
 
 ## Note on the editable fields
 
