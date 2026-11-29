@@ -7,9 +7,9 @@ This repository hosts the project's documentation website.
 
 ## CAD model
 
-SolidWorks 3D assembly of the hand (also shown in the website's gallery):
+SolidWorks 3D assembly of the hand (click the image for the full SolidWorks screenshot):
 
-![SolidWorks 3D assembly model of the Bionic Hand](assets/solidworks-hand-model.jpg)
+[![SolidWorks 3D assembly model of the Bionic Hand](assets/solidworks-hand-model-closeup.jpg)](assets/solidworks-hand-model.jpg)
 
 ## Electronics overview
 
@@ -43,8 +43,8 @@ The servo supply shares a common ground with the Arduino Uno; the USB connection
 | File | Purpose |
 |------|---------|
 | `index.html` | The documentation website — a single HTML file with its photos and diagrams embedded |
-| `assets/solidworks-hand-model.jpg` | Full SolidWorks screenshot of the 3D assembly (opens from the website's gallery) |
-| `assets/solidworks-hand-model-closeup.jpg` | Close-up of the model, shown in the gallery's CAD card |
+| `assets/solidworks-hand-model.jpg` | Full SolidWorks screenshot of the 3D assembly (opens when the close-up is clicked) |
+| `assets/solidworks-hand-model-closeup.jpg` | Close-up of the model, shown in the website's CAD card and in this README |
 | `.nojekyll` | Tells GitHub Pages to serve the site as plain static files |
 
 ## Viewing locally
