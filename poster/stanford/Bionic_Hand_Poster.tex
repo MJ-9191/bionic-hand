@@ -1,0 +1,287 @@
+% Bionic Hand project poster, built on the "stanford_beamer_poster" template
+% by Sanha Cheong (https://github.com/sanhacheong/stanford_beamer_poster), MIT License --
+% see LICENSE-template.txt in this folder. Unofficial template; not endorsed by Stanford
+% University. The Stanford logos from the template are not used.
+% Layout modelled on the ClayBreeze poster (github.com/tanmay-np/Claybreeze-Sustainable-Air-Cooling).
+% All project content is taken from the documentation website (index.html in this repository).
+%
+% Build (from this folder):  tectonic Bionic_Hand_Poster.tex   (tested, Tectonic 0.17)
+%   or pdflatex Bionic_Hand_Poster.tex, run twice (standard packages only; not tested).
+% Then copy the PDF to ../Bionic_Hand_Poster.pdf
+\documentclass[final]{beamer}
+
+% 36 x 24 in landscape, as in the template
+\usepackage[orientation=landscape, scale=0.82, size=custom, height=60.96, width=91.44]{beamerposter}
+\usetheme{confposter}
+	\setbeamercolor{block title}{fg=cardinalred, bg=white}
+	\setbeamercolor{block body}{fg=black, bg=white}
+	\setbeamercolor{block alerted title}{fg=white, bg=cardinalred}
+	\setbeamercolor{block alerted body}{fg=black, bg=cloud}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{fix-cm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage{textcomp}
+\usepackage{qrcode}
+
+\graphicspath{{../img/}{../../assets/}}
+
+% wiring colours used in the schematic and text
+\definecolor{bhpower}{RGB}{200,30,30}
+\definecolor{bhsignal}{RGB}{230,120,20}
+\definecolor{bhusb}{RGB}{0,124,146}
+\definecolor{bhok}{RGB}{27,122,79}
+
+% layout (template structure: separator + 4 columns)
+\newlength{\sepwid}\setlength{\sepwid}{0.01\paperwidth}
+\newlength{\firstcolwid}\setlength{\firstcolwid}{0.215\paperwidth}
+\newlength{\secondcolwid}\setlength{\secondcolwid}{0.285\paperwidth}
+\newlength{\thirdcolwid}\setlength{\thirdcolwid}{0.23\paperwidth}
+\newlength{\lastcolwid}\setlength{\lastcolwid}{0.22\paperwidth}
+\setlength{\topmargin}{-0.5in}
+
+\addtobeamertemplate{block end}{}{\vspace*{0.4em}}
+\addtobeamertemplate{block alerted end}{}{\vspace*{0.4em}}
+
+\newcommand{\HUGE}{\fontsize{76}{84}\selectfont}
+\newcommand{\emphg}[1]{{\color{paloalto}\textbf{#1}}}
+\newcommand{\emphr}[1]{{\color{cardinalred}\textbf{#1}}}
+
+% Headline: template layout, without the Stanford logos, rule sized to the paper
+\setbeamertemplate{headline}{
+ \leavevmode
+  \begin{columns}
+   \begin{column}{\linewidth}
+    \vskip1.0cm
+    \centering
+    {\color{cardinalred}\HUGE\textbf{\inserttitle}}\\[0.6ex]
+    {\color{coolgray}\Large\textbf{Group 1 \textperiodcentered\ First Semester 2026--27 \textperiodcentered\ Sanjivani University}}\\[1.0ex]
+    {\Large\insertauthor}\\[0.7ex]
+    {\large\insertinstitute}
+    \vskip0.6cm
+   \end{column}
+  \end{columns}
+ \begin{center}{\color{cardinalred}\rule{\dimexpr\paperwidth-2in\relax}{0.3cm}}\end{center}
+ \vspace{0.1in}
+}
+
+\title{Bionic Hand --- A Servo-Actuated Prosthetic Hand Prototype}
+\author{Jagdhane Om Valmik \textperiodcentered\ Ganesh Shivnath Dange \textperiodcentered\ Rohit Vilas Kadam \textperiodcentered\ Chaitanya Nitin Matere}
+\institute{Project Guide: \textbf{Dr.~Kiran Wakchaure} \textperiodcentered\ B.Tech Mechanical Engineering, Sanjivani University}
+\date{}
+
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t]
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 1: problem, solution, objectives, scope ----------------
+\begin{column}{\firstcolwid}
+
+\begin{alertblock}{Problem}
+People with hand disabilities or limb loss may face difficulties performing daily activities such as holding, gripping and handling objects.
+\begin{itemize}
+\item \textbf{Cost:} conventional prosthetic hands can be expensive.
+\item \textbf{Access:} they may not be easily accessible to everyone.
+\end{itemize}
+There is a need to explore affordable, simple bionic hand prototypes that demonstrate basic hand movements.
+\end{alertblock}
+
+\begin{block}{Proposed solution}
+A bionic hand prototype using an \emphr{Arduino Uno} and \emphr{two MG995 servo motors}. The servos control the \emphg{thumb} and the \emphg{fingers} independently to demonstrate basic opening, closing and gripping movements.
+\begin{itemize}
+\item \textbf{Low-cost aim:} a simple prototype that demonstrates the movement of a human hand.
+\item \textbf{Separate servo power:} an external regulated 5\,V supply powers the servo motors.
+\item \textbf{Potential:} to support assistive applications for individuals with hand disabilities.
+\end{itemize}
+\end{block}
+
+\begin{block}{Objectives}
+\begin{enumerate}
+\item Design and develop a bionic hand prototype using an Arduino Uno and two MG995 servo motors.
+\item Control the movement of the thumb and fingers independently using programmed servo signals.
+\item Demonstrate basic hand movements: opening, closing and gripping objects.
+\end{enumerate}
+\end{block}
+
+\begin{block}{Scope \& limitations}
+A basic servo-controlled prototype focused on opening, closing and gripping actions: \emph{an educational demonstration model, not a clinically tested or fully functional medical prosthetic device.}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 2: working principle, CAD, prototype ----------------
+\begin{column}{\secondcolwid}
+
+\begin{block}{Working principle}
+\centering
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={draw=coolgray, line width=2pt, rounded corners=8pt, align=center, fill=white,
+              minimum height=2.5cm, inner sep=5pt},
+  servo/.style={box, draw=cardinalred, fill=cloud},
+  power/.style={draw=bhpower, line width=4pt},
+  ground/.style={draw=black, line width=4pt},
+  signal/.style={draw=bhsignal, line width=4pt, -{Latex[length=8mm, width=8mm]}},
+  usb/.style={draw=bhusb, line width=4pt},
+  lbl/.style={font=\sffamily\small, fill=white, inner sep=3pt},
+]
+% control row
+\node[box, minimum width=4.6cm] (pc) at (2.3, 0) {PC\\Arduino IDE};
+\node[box, draw=bhusb, minimum width=7.0cm, minimum height=3.7cm] (uno) at (10.2, 0) {\textbf{Arduino Uno}};
+\node[servo, minimum width=5.6cm, minimum height=2.4cm] (thumb) at (20.6, 1.65) {MG995 servo\\\textbf{Thumb}};
+\node[servo, minimum width=5.6cm, minimum height=2.4cm] (fingers) at (20.6, -1.65) {MG995 servo\\\textbf{Fingers}};
+% supply row
+\node[box, minimum width=5.2cm] (adapter) at (2.6, -6.6) {5\,V regulated\\DC adapter};
+\node[box, minimum width=6.6cm] (jack) at (10.0, -6.6) {Barrel jack $\rightarrow$\\2-screw terminal};
+\node[box, minimum width=5.4cm] (dist) at (18.6, -6.6) {Distribution\\block};
+
+% programming link and PWM signals
+\draw[usb] (pc.east) -- node[lbl, above=5pt] {USB} (uno.west);
+\draw[signal] (uno.east |- thumb.west) -- node[lbl, above=5pt] {D9 (PWM)} (thumb.west);
+\draw[signal] (uno.east |- fingers.west) -- node[lbl, below=5pt] {D10 (PWM)} (fingers.west);
+
+% 5 V supply (VCC + GND pair) to both servos
+\draw[power] (adapter.east) -- (jack.west);
+\draw[power] (jack.east) -- (dist.west);
+\draw[power] (dist.east) -- (24.6, -6.6) -- (24.6, 1.65) -- (thumb.east);
+\draw[power] (24.6, -1.65) -- (fingers.east);
+\fill[bhpower] (24.6, -1.65) circle (0.3);
+\node[lbl, anchor=east] at (24.2, -4.9) {VCC + GND};
+
+% common ground between the supply and the Arduino
+\draw[ground] ($(uno.south)+(2.0,0)$) -- ++(0,-2.2) -| (dist.north);
+\node[lbl, above=5pt] at (15.6, -4.05) {common GND};
+
+% legend
+\begin{scope}[shift={(0.2, -9.6)}, font=\sffamily\small]
+\draw[power] (0, 0) -- (1.5, 0); \node[anchor=west] at (1.7, 0) {5\,V supply};
+\draw[ground] (6.6, 0) -- (8.1, 0); \node[anchor=west] at (8.3, 0) {ground};
+\draw[signal] (12.6, 0) -- (14.1, 0); \node[anchor=west] at (14.3, 0) {PWM signal};
+\draw[usb] (20.0, 0) -- (21.5, 0); \node[anchor=west] at (21.7, 0) {USB};
+\end{scope}
+\end{tikzpicture}\\[0.4em]
+\raggedright
+\textcolor{bhpower}{\textbf{Power:}} 5\,V adapter $\rightarrow$ barrel-jack/screw-terminal adapter $\rightarrow$ distribution block $\rightarrow$ both servos.\\
+\textcolor{bhsignal}{\textbf{Signal:}} Arduino D9 $\rightarrow$ thumb servo, D10 $\rightarrow$ fingers servo (PWM), with a common ground.\\
+\textbf{Motion:} each servo shaft drives the thumb or the fingers through connecting rods or linkages, so the fingers bend and straighten to grip and release.\\[0.4em]
+{\small\textbf{Why separate servo power?} MG995 servos can draw significant current during stall or rapid movement; powering them from the Arduino's 5\,V pin risks browning out or resetting the board, so the external supply isolates servo power from the logic.}
+\end{block}
+
+\begin{block}{CAD model and prototype}
+\centering
+\begin{minipage}[b]{0.56\linewidth}\centering
+\includegraphics[height=12.8cm]{solidworks-hand-model-closeup.jpg}\\[0.2em]
+{\small SolidWorks assembly}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}\centering
+\includegraphics[height=12.8cm]{prototype-photo.jpg}\\[0.2em]
+{\small Built prototype, servos on the forearm}
+\end{minipage}\\[0.5em]
+\raggedright
+{\small The assembly tree includes the palm, four proximal finger segments, two long and two short distal segments, the proximal and distal thumb, the gauntlet, finger, knuckle, thumb and wrist pins, and wrist pin caps.}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 3: components, pins, control, wiring photo ----------------
+\begin{column}{\thirdcolwid}
+
+\begin{block}{Components}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.37\linewidth}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Qty} & \textbf{Role} \\
+\midrule
+Arduino Uno & 1 & Controller; PWM on D9, D10 \\
+MG995 servo motor & 2 & Actuators: thumb and fingers \\
+5\,V regulated DC adapter & 1 & External power for the servos \\
+Barrel jack $\rightarrow$ 2-screw terminal & 1 & Adapter to screw terminals \\
+Distribution block & 1 & 5\,V and GND to both servos; common GND to the Arduino \\
+USB cable (A to B) & 1 & Programming from the PC \\
+\bottomrule
+\end{tabularx}
+\end{block}
+
+\begin{block}{Arduino Uno pin mapping}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pin} & \textbf{Connected to} & \textbf{Notes} \\
+\midrule
+\textcolor{bhsignal}{\textbf{D9}} & Thumb servo signal & PWM-capable pin \\
+\textcolor{bhsignal}{\textbf{D10}} & Fingers servo signal & PWM-capable pin \\
+GND & Distribution block GND & Common ground with the 5\,V adapter \\
+USB & Programming computer & Code upload only \\
+\bottomrule
+\end{tabularx}
+\end{block}
+
+\begin{block}{Programming and control}
+Programmed in the \textbf{Arduino IDE}: PWM signals on D9 and D10 drive the thumb and finger servos independently, and the servo positions follow the programmed angle values to give basic opening and closing movements.
+\end{block}
+
+\begin{block}{Electronics wiring}
+\centering
+\includegraphics[width=\linewidth]{electronics-wiring.jpg}\\[0.2em]
+{\small DC barrel-jack adapter, distribution block and Arduino Uno with USB}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+% ---------------- column 4: observations, criteria, website, background ----------------
+\begin{column}{\lastcolwid}
+
+\begin{alertblock}{Observations}
+\textcolor{bhok}{\textbf{\checkmark}} The Arduino Uno successfully generated control signals to operate the two MG995 servo motors on pins D9 and D10.\\[0.3em]
+\textcolor{bhok}{\textbf{\checkmark}} The thumb and fingers responded to the servo movements, showing their independent movement through the electronic control system.\\[0.3em]
+\textcolor{bhok}{\textbf{\checkmark}} The prototype was evaluated for opening, closing and gripping movements to observe its basic functionality and mechanical performance.\\[0.4em]
+\textbf{Results:} qualitative observations only; no quantitative measurements are claimed.
+\end{alertblock}
+
+\begin{block}{Success criteria}
+\begin{itemize}
+\item Both servos respond correctly to the control signals from D9 and D10.
+\item The thumb and fingers move to the programmed servo angles without unwanted interference between their movements.
+\item The hand opens and closes, and can grip and release a suitable lightweight object.
+\end{itemize}
+\end{block}
+
+\begin{block}{Project website and documentation}
+\begin{minipage}[c]{0.32\linewidth}
+\qrcode[height=\linewidth]{https://mj-9191.github.io/bionic-hand/}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.64\linewidth}\raggedright
+Scan for the full documentation: wiring, components, working principle, CAD and photos.\\[0.4em]
+{\small\color{bhusb}\texttt{mj-9191.github.io/}\\\texttt{bionic-hand}}
+\end{minipage}
+\end{block}
+
+\begin{block}{Background}
+Based on the basic principles of robotics, embedded systems, servo motor control and prosthetic hand mechanisms; Arduino boards and servo motors are widely used in educational robotics.\\[0.4em]
+\textbf{Tools:} SolidWorks (CAD) \textperiodcentered\ Arduino IDE (programming)\par
+\vspace{0.4em}
+{\scriptsize Layout: stanford\_beamer\_poster template by S.~Cheong (MIT License); not affiliated with Stanford.}
+\end{block}
+
+\end{column}
+
+\begin{column}{\sepwid}\end{column}
+
+\end{columns}
+\end{frame}
+\end{document}

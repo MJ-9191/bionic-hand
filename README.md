@@ -5,6 +5,14 @@ This repository hosts the project's documentation website.
 
 🌐 **Live website:** https://mj-9191.github.io/bionic-hand/
 
+🧾 **Poster (PDF):** [poster/Bionic_Hand_Poster.pdf](poster/Bionic_Hand_Poster.pdf)
+
+## Poster
+
+[![Bionic Hand project poster](poster/Bionic_Hand_Poster_preview.png)](poster/Bionic_Hand_Poster.pdf)
+
+36 × 24 in landscape poster — click the preview for the PDF. LaTeX source in [`poster/stanford/`](poster/stanford/), built on the MIT-licensed [stanford_beamer_poster](https://github.com/sanhacheong/stanford_beamer_poster) template (without Stanford logos), with the layout modelled on the [ClayBreeze poster](https://github.com/tanmay-np/Claybreeze-Sustainable-Air-Cooling). To rebuild, run `tectonic Bionic_Hand_Poster.tex` in `poster/stanford/` (tested) — or `pdflatex` twice with MiKTeX/TeX Live (standard packages only, untested) — and copy the PDF to `poster/`.
+
 ## CAD model
 
 SolidWorks 3D assembly of the hand (click the image for the full SolidWorks screenshot):
@@ -45,6 +53,10 @@ The servo supply shares a common ground with the Arduino Uno; the USB connection
 | `index.html` | The documentation website — a single HTML file with its photos and diagrams embedded |
 | `assets/solidworks-hand-model.jpg` | Full SolidWorks screenshot of the 3D assembly (opens when the close-up is clicked) |
 | `assets/solidworks-hand-model-closeup.jpg` | Close-up of the model, shown in the website's CAD card and in this README |
+| `poster/Bionic_Hand_Poster.pdf` | Project poster, 36 × 24 in landscape |
+| `poster/Bionic_Hand_Poster_preview.png` | Preview image of the poster |
+| `poster/stanford/` | Poster LaTeX source and the MIT-licensed template files |
+| `poster/img/` | Project photos used on the poster |
 | `.nojekyll` | Tells GitHub Pages to serve the site as plain static files |
 
 ## Viewing locally
