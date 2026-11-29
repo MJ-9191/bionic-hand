@@ -43,7 +43,8 @@ The servo supply shares a common ground with the Arduino Uno; the USB connection
 | File | Purpose |
 |------|---------|
 | `index.html` | The documentation website — a single HTML file with its photos and diagrams embedded |
-| `assets/solidworks-hand-model.jpg` | SolidWorks screenshot of the 3D assembly, shown in the website's gallery |
+| `assets/solidworks-hand-model.jpg` | Full SolidWorks screenshot of the 3D assembly (opens from the website's gallery) |
+| `assets/solidworks-hand-model-closeup.jpg` | Close-up of the model, shown in the gallery's CAD card |
 | `.nojekyll` | Tells GitHub Pages to serve the site as plain static files |
 
 ## Viewing locally
