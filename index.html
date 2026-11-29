@@ -1277,7 +1277,7 @@ body::before {
         <div style="padding:1rem;">
           <div class="field-group">
             <div class="field-label">Public Video URL</div>
-            <div class="placeholder-field" tabindex="0" data-placeholder="[Paste verified public URL — YouTube, Drive, etc.]" contenteditable="true" role="textbox" aria-label="Public Video URL" aria-multiline="true" spellcheck="true">[Paste verified public URL — YouTube, Drive, etc.]</div>
+            <div class="placeholder-field" tabindex="0" data-placeholder="[Paste verified public URL — YouTube, Drive, etc.]" contenteditable="true" role="textbox" aria-label="Public Video URL" aria-multiline="true" spellcheck="true">https://mj-9191.github.io/bionic-hand/assets/bionic-hand-demo.mp4</div>
           </div>
           <div class="field-group">
             <div class="field-label">Report / Documentation URL</div>
@@ -1289,6 +1289,20 @@ body::before {
               <p>Only add working, publicly accessible links that you have verified.</p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Demo video (full width) -->
+      <div class="card" id="demo-video" style="padding:0; overflow:hidden; grid-column:1 / -1; scroll-margin-top:calc(var(--nav-h) + 1rem);">
+        <div style="background:rgba(34,211,238,0.07); padding:0.75rem 1rem; border-bottom:1px solid var(--card-border);">
+          <h4 style="color:var(--cyan-300); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;">Demo Video</h4>
+        </div>
+        <div style="padding:1rem;">
+          <video controls playsinline preload="metadata" poster="assets/bionic-hand-demo-poster.jpg" style="display:block; width:100%; max-width:960px; margin:0 auto; border-radius:var(--radius-sm); background:#000;">
+            <source src="assets/bionic-hand-demo.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="assets/bionic-hand-demo.mp4">Download the video</a>.
+          </video>
+          <p style="text-align:center; color:var(--text-muted); font-size:0.85rem; margin-top:0.75rem;">Bionic hand prototype &mdash; 13-second video (1080p). <a href="assets/bionic-hand-demo.mp4" style="color:var(--cyan-300);">Open the video file</a></p>
         </div>
       </div>
     </div>

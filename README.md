@@ -7,6 +7,14 @@ This repository hosts the project's documentation website.
 
 🧾 **Poster (PDF):** [poster/Bionic_Hand_Poster.pdf](poster/Bionic_Hand_Poster.pdf)
 
+🎬 **Demo video:** [watch on the website](https://mj-9191.github.io/bionic-hand/#demo-video) · [`assets/bionic-hand-demo.mp4`](assets/bionic-hand-demo.mp4)
+
+## Demo video
+
+[![Bionic Hand prototype video, click to watch](assets/bionic-hand-demo-thumbnail.jpg)](https://mj-9191.github.io/bionic-hand/#demo-video)
+
+13-second video of the prototype (1080p, 30 MB). Click the image to watch it on the website, or open [`assets/bionic-hand-demo.mp4`](assets/bionic-hand-demo.mp4).
+
 ## Poster
 
 [![Bionic Hand project poster](poster/Bionic_Hand_Poster_preview.png)](poster/Bionic_Hand_Poster.pdf)
@@ -53,6 +61,9 @@ The servo supply shares a common ground with the Arduino Uno; the USB connection
 | `index.html` | The documentation website — a single HTML file with its photos and diagrams embedded |
 | `assets/solidworks-hand-model.jpg` | Full SolidWorks screenshot of the 3D assembly (opens when the close-up is clicked) |
 | `assets/solidworks-hand-model-closeup.jpg` | Close-up of the model, shown in the website's CAD card and in this README |
+| `assets/bionic-hand-demo.mp4` | Prototype video (13 s, 1080p), shown in the website's gallery |
+| `assets/bionic-hand-demo-poster.jpg` | Preview frame shown before the video plays |
+| `assets/bionic-hand-demo-thumbnail.jpg` | Video thumbnail used in this README |
 | `poster/Bionic_Hand_Poster.pdf` | Project poster, 36 × 24 in landscape |
 | `poster/Bionic_Hand_Poster_preview.png` | Preview image of the poster |
 | `poster/stanford/` | Poster LaTeX source and the MIT-licensed template files |
